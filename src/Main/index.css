@@ -1,0 +1,145 @@
+* { box-sizing: border-box; }
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100vw;
+  min-height: 100vh;
+  padding-bottom: 80px;
+  background-color: #000;
+}
+
+.wallet-card {
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 30px auto 0;
+  color: black;
+}
+
+@media (max-width: 480px) {
+  .wallet-card {
+    border-radius: 0;
+    margin-top: 0;
+  }
+}
+
+.wallet-card h1 { font-size: 1.2rem; }
+.wallet-card h2 { font-size: 2rem; margin: 5px 0; }
+
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  width: 90%;
+  margin-top: 20px;
+  
+}
+
+.quick-actions button {
+  background: #fbbf24;
+  border: none;
+  border-radius: 15px;
+  padding: 10px 20px;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+ 
+}
+
+.quick-actions button:hover { background: #f5e71f; }
+
+.assets-list {
+  width: 100%;
+  max-width: 1200px;
+  background: #111;
+  border-radius: 20px;
+  padding: 15px;
+  margin: 25px auto 0;
+}
+
+.asset {
+  display: flex;
+  justify-content: space-between;
+  background: #222;
+  border-radius: 15px;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+.asset h3 { margin: 0; font-size: 1rem; }
+.asset p { margin: 3px 0; }
+
+.green { color: #4ade80; }
+.yellow { color: #fbbf24; }
+
+.bottom-menu {
+  position: fixed;
+  bottom: 0;
+  background: #000;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #222;
+  padding: 10px 0;
+  z-index: 50;
+}
+
+.bottom-menu button {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.bottom-menu .active {
+  color: hsl(43, 96%, 56%);
+  font-weight: bold;
+}
+
+@media (max-width: 1024px) {
+  .wallet-card, .quick-actions, .assets-list {
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wallet-card, .quick-actions, .assets-list {
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .quick-actions {
+    flex-direction: row;
+    align-items: center;
+    
+  }
+
+  .quick-actions button { width: 100%; min-width: unset; }
+
+  .asset { flex-direction: column; align-items: flex-start; }
+}
+
+.app.force-full > * {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
